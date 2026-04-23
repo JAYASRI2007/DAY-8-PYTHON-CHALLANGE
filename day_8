@@ -1,0 +1,122 @@
+import random
+import math
+import numpy as np
+import pandas as pd
+
+def generate_data(n):
+    students = []
+    for i in range(n):
+        student_id = i + 1
+        marks = random.randint(0, 100)
+        attendance = random.randint(0, 100)
+        assignment = random.randint(0, 50)
+
+        students.append((student_id, marks, attendance, assignment))
+
+    return students
+
+def classify_students(data):
+    classification = {}
+
+    for student in data:
+        sid, marks, attendance, assignment = student
+
+        if marks < 40 or attendance < 50:
+            category = "At Risk"
+        elif 40 <= marks <= 70:
+            category = "Average"
+        elif 71 <= marks <= 90:
+            category = "Good"
+        elif marks > 90 and attendance > 80:
+            category = "Top Performer"
+        else:
+            category = "Average"
+
+        classification[sid] = category
+
+    return classification
+
+def analyze_data(df):
+    marks = df['Marks'].values
+
+    mean_marks = sum(marks) / len(marks)
+
+    
+    median_marks = np.median(marks)
+    std_dev = np.std(marks)
+
+    
+    correlation = np.corrcoef(df['Marks'], df['Attendance'])[0][1]
+
+ 
+    min_val = np.min(marks)
+    max_val = np.max(marks)
+    normalized = [(x - min_val) / (max_val - min_val) for x in marks]
+
+    df['Normalized Marks'] = normalized
+
+   
+    summary_tuple = (mean_marks, std_dev, max(marks))
+
+    return mean_marks, median_marks, std_dev, correlation, summary_tuple
+
+
+def calculate_performance_index(df):
+    performance_index = []
+
+    for i in range(len(df)):
+        marks = df.loc[i, 'Marks']
+        assignment = df.loc[i, 'Assignment']
+        attendance = df.loc[i, 'Attendance']
+
+        index = (marks * 0.6 + assignment * 0.4) * math.log(attendance + 1)
+        performance_index.append(index)
+
+    df['Performance Index'] = performance_index
+
+    return df
+n = 7  
+
+
+data = generate_data(n)
+
+
+df = pd.DataFrame(data, columns=['Student_ID', 'Marks', 'Attendance', 'Assignment'])
+
+classification = classify_students(data)
+
+df = calculate_performance_index(df)
+
+mean_marks, median_marks, std_dev, correlation, summary_tuple = analyze_data(df)
+
+consistency = std_dev < 15
+
+attendance_risk = len(df[df['Attendance'] < 50]) > 3
+
+top_performers = sum(1 for v in classification.values() if v == "Top Performer")
+high_achievement = top_performers >= 2
+
+if consistency and not attendance_risk:
+    final_insight = "Stable Academic System"
+elif high_achievement:
+    final_insight = "Moderate Performance"
+else:
+    final_insight = "Critical Attention Required"
+
+print("\n--- DataFrame ---")
+print(df)
+
+print("\n--- Classification ---")
+print(classification)
+
+print("\n--- Statistics ---")
+print("Mean:", mean_marks)
+print("Median:", median_marks)
+print("Standard Deviation:", std_dev)
+print("Correlation (Marks vs Attendance):", correlation)
+
+print("\n--- Tuple Output ---")
+print(summary_tuple)
+
+print("\n--- Final Insight ---")
+print(final_insight)
