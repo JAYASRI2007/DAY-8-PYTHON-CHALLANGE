@@ -1,63 +1,82 @@
-Day 5 — Challenges
+# Day 8 – Student Performance Analysis System
 
-This folder contains Day 5 challenge files.
+##  Overview
 
-## Challenge Description
+This project simulates a student performance analysis system using Python.
+It generates student data, classifies performance levels, computes statistics, and provides overall academic insights.
 
-The script simulates an Emergency Resource Dispatch Analyzer used during disaster drills. 
-It reads multiple resource request values, classifies them into demand categories, 
-handles invalid inputs, and applies a personalized filtering rule (PLI) based on 
-the user's birth year. Finally, it generates a dispatch report summarizing 
-categorized requests and statistics.
+---
 
-## Approach / Logic Used
+##  Features
 
-- Read `n` resource requests using a for loop and store them in a list.
-- Process each request using conditional statements:
-  - Negative values → Invalid Requests
-  - Zero → No Demand (ignored)
-  - 1–20 → Low Demand
-  - 21–50 → Moderate Demand
-  - >50 → High Demand
-- Maintain a counter for valid requests (excluding invalid and no-demand entries).
-- Compute Personalized Logic Index (PLI) using birth year:
-  
-  PLI = BirthYear % 3
+* Random student data generation
+* Performance classification
+* Performance Index calculation
+* Statistical analysis (mean, median, std deviation)
+* Correlation analysis
+* Final academic system insight
 
-- Apply filtering rules based on PLI:
-  - PLI = 0 → Remove all Low Demand requests
-  - PLI = 1 → Remove all High Demand requests
-  - PLI = 2 → Keep only Moderate Demand requests
-- Track number of removed requests.
-- Print categorized lists and final dispatch summary.
+---
 
-## Algorithm / Steps
+##  How It Works
 
-1. Read `n` (number of resource requests).
-2. Read `n` integer request values and store them in a list.
-3. For each request:
-   - If request < 0 → Add to Invalid Requests
-   - Else if request == 0 → Ignore (No Demand)
-   - Else if request <= 20 → Low Demand
-   - Else if request <= 50 → Moderate Demand
-   - Else → High Demand
-4. Read Birth Year.
-5. Compute PLI = BirthYear % 3.
-6. Apply Personalized Filtering Rule:
-   - Rule A → Remove Low Demand
-   - Rule B → Remove High Demand
-   - Rule C → Keep only Moderate Demand
-7. Print Dispatch Report:
-   - Birth Year
-   - PLI Value
-   - Categorized Demand Lists
-   - Invalid Requests
-   - Valid Request Count
-   - Removed Request Count
+1. Generate `n` student records
 
-## Notes
+2. Assign:
 
-- Requires Python 3.x.
-- Uses lists, for loops, and conditional statements only.
-- No list comprehension, dictionaries, sets, or built-in aggregation functions.
-- Output varies per student due to personalization logic (PLI).
+   * Marks
+   * Attendance
+   * Assignment scores
+
+3. Classify students:
+
+   * **At Risk** → Marks < 40 OR Attendance < 50
+   * **Average** → Marks 40–70
+   * **Good** → Marks 71–90
+   * **Top Performer** → Marks > 90 AND Attendance > 80
+
+4. Compute Performance Index:
+
+   ```
+   (Marks × 0.6 + Assignment × 0.4) × log(Attendance + 1)
+   ```
+
+5. Perform analysis:
+
+   * Mean
+   * Median
+   * Standard Deviation
+   * Correlation
+
+6. Generate final insight:
+
+   * Stable Academic System
+   * Moderate Performance
+   * Critical Attention Required
+
+---
+
+# Output
+
+* Student DataFrame
+* Classification Results
+* Statistical Summary
+* Performance Index
+* Final Insight
+
+---
+
+##  Tech Stack
+
+* Python 3
+* NumPy
+* Pandas
+* Math
+* Random
+
+---
+
+##  Notes
+
+* Output changes every run due to random data generation
+* Demonstrates data analysis and classification logic
